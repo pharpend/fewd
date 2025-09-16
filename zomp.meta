@@ -1,0 +1,17 @@
+{name,"front end web development lab"}.
+{type,app}.
+{modules,[]}.
+{prefix,"fd"}.
+{author,"Peter Harpending"}.
+{desc,"Front End Web Dev in Erlang stuff"}.
+{package_id,{"otpr","fewd",{0,1,0}}}.
+{deps,[]}.
+{key_name,none}.
+{a_email,"peterharpending@qpq.swiss"}.
+{c_email,"peterharpending@qpq.swiss"}.
+{copyright,"Peter Harpending"}.
+{file_exts,[]}.
+{license,"BSD-2-Clause-FreeBSD"}.
+{repo_url,[]}.
+{tags,[]}.
+{ws_url,[]}.
