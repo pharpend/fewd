@@ -2,8 +2,8 @@
 {type,app}.
 {modules,[]}.
 {prefix,"fd"}.
-{author,"Peter Harpending"}.
 {desc,"Front End Web Dev in Erlang stuff"}.
+{author,"Peter Harpending"}.
 {package_id,{"otpr","fewd",{0,1,0}}}.
 {deps,[]}.
 {key_name,none}.
