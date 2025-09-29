@@ -1,10 +1,10 @@
-% @doc called wfchar to disambiguate from 
+% @doc called ltr to disambiguate from 
 %
 % mathematically, this is a variable like "a", "b", "c", etc
--module(wfc_wfchar).
+-module(wfc_ltr).
 
 -export_type([
-    wfchar/0
+    ltr/0
 ]).
 
 -export([
@@ -22,17 +22,17 @@
 % - numbers ok
 % - no non-ascii chars
 
--opaque wfchar() :: {c, binary()}.
+-opaque ltr() :: {c, binary()}.
 
 %%-----------------------
 %% constructors/destructors
 %%-----------------------
 
--spec validate(WfChar) -> Result
-    when WfChar :: wfchar(),
+-spec validate(Ltr) -> Result
+    when Ltr    :: ltr(),
          Result :: ok
                  | {error, Reason :: string()}.
-% @doc validate if a candidate wfchar is well-formed and the inner binary is
+% @doc validate if a candidate ltr is well-formed and the inner binary is
 % legal
 
 validate({c, Binary}) ->
@@ -43,25 +43,25 @@ validate({c, Binary}) ->
             Error
     end;
 validate(Term) ->
-    Error = wfc_utils:emsg("wfc_wfchar:validate failed; malformed wfchar: ~p", [Term]),
+    Error = wfc_utils:emsg("wfc_ltr:validate failed; malformed ltr: ~p", [Term]),
     {error, Error}.
 
 
 -spec from_binary(Binary) -> Result
     when Binary :: binary(),
-         Result :: {ok, wfchar()}
+         Result :: {ok, ltr()}
                  | {error, Reason :: string()}.
 % @doc
-% make sure the binary is a legal wfchar and wrap it in a {c, Binary} tuple
+% make sure the binary is a legal ltr and wrap it in a {c, Binary} tuple
 % @end
 
 %% initial char must be [a-z]
 from_binary(<<L:8, Rest/binary>>) when $a =< L, L =< $z ->
     new2(<<L>>, Rest);
 from_binary(Char = <<L:8, _/binary>>) ->
-    {error, wfc_utils:emsg("wfc_wfchar:from_binary(~p): illegal lead character: ~p", [Char, L])};
+    {error, wfc_utils:emsg("wfc_ltr:from_binary(~p): illegal lead character: ~p", [Char, L])};
 from_binary(Char) ->
-    wfc_utils:err("wfc_wfchar:from_binary(~p): malformed argument", [Char]).
+    wfc_utils:err("wfc_ltr:from_binary(~p): malformed argument", [Char]).
 
 %% rest must be [A-Za-z0-9_]
 new2(Acc, <<L:8, Rest/binary>>) when       ($A =< L andalso L =< $Z)
@@ -73,11 +73,11 @@ new2(Acc, <<>>) ->
     {ok, {c, Acc}};
 new2(Acc, Rest = <<BadChar:8, _/binary>>) ->
     WholeChar = <<Acc/binary, Rest/binary>>,
-    Error     = wfc_utils:emsg("wfc_wfchar:new2(~p, ~p): illegal character in wfchar: ~p; WholeChar: ~p", [Acc, Rest, BadChar, WholeChar]),
+    Error     = wfc_utils:emsg("wfc_ltr:new2(~p, ~p): illegal character in ltr: ~p; WholeChar: ~p", [Acc, Rest, BadChar, WholeChar]),
     {error, Error}.
 
 
 
--spec to_binary(wfchar()) -> binary().
+-spec to_binary(ltr()) -> binary().
 
 to_binary({c, X}) -> X.
