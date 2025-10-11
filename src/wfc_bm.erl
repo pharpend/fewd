@@ -219,7 +219,7 @@ dot({bm, {rc, 1, Same}, Bits1}, {bm, {rc, Same, 1}, Bits2}) ->
     parity(SummandBits).
 
 
--spec mand(bitstring(), bitstring()) -> bitstring().
+-spec mand(bm(), bm()) -> bm().
 % @doc bitwise-and two matrices of the same shape
 
 mand({bm, Shape, Bits1}, {bm, Shape, Bits2}) ->

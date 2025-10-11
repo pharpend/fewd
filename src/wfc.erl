@@ -13,7 +13,8 @@
     reps/1,
     reps/2,
     add/1,
-    mul/1
+    mul/1,
+    zero/0, one/0
 ]).
 
 
