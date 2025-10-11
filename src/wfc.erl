@@ -114,3 +114,7 @@ mul([Arg | Rest]) ->
     end;
 mul([]) ->
     {ok, wfc_sentence:one()}.
+
+
+zero() -> wfc_sentence:zero().
+one() -> wfc_sentence:one().

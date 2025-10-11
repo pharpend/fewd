@@ -24,8 +24,8 @@
 ]).
 
 -type bit() :: 0 | 1.
--type tt1() :: fun(( bit() ) -> bit() ).
--type tt2() :: fun(( bit() ) -> bit)( ).
+-type tt1() :: fun( (bit())        -> bit() ).
+-type tt2() :: fun( (bit(), bit()) -> bit() ).
 
 %% convert truth tables to fixed-arity sentence-functions
 %% easiest approach is to use boole-mobius transform

@@ -27,6 +27,7 @@
     blocks/1,
     %% fancier constructors
     from_list/1, bmt/1,
+    row/1, col/1,
     %% useful operations
     transpose/1, from_bitfun/2,
     to_list/1
@@ -117,7 +118,7 @@ rth(RowIdx1, {bm, _Shape = {rc, NR, NC}, Bits})
     RowIdx0        = RowIdx1 - 1,
     RowLength      = NC,
     SkipToGetToRow = RowIdx0 * RowLength,
-    <<_:SkipToGetToRow, RowBits:RowLength, _/bits>> = Bits,
+    <<_:SkipToGetToRow, RowBits:RowLength/bits, _/bits>> = Bits,
     {bm, NewShape, RowBits}.
 
 
@@ -213,7 +214,8 @@ mulfold({rc, R, C}, Shape, AccBits, M1, M2) ->
 dot({bm, {rc, 1, Same}, Bits1}, {bm, {rc, Same, 1}, Bits2}) ->
     <<Int1:Same>> = Bits1,
     <<Int2:Same>> = Bits2,
-    SummandBits   = Int1 band Int2,
+    SummandInt    = Int1 band Int2,
+    SummandBits   = <<SummandInt:Same>>,
     parity(SummandBits).
 
 
@@ -322,6 +324,18 @@ bitsy([Bit | Rest], Acc)    -> bitsy(Rest, <<Acc/bits, Bit:1>>);
 bitsy([],           Result) -> Result.
 
 
+-spec row([bit()]) -> bm().
+
+row(Row) ->
+    from_list([Row]).
+
+
+-spec col([bit()]) -> bm().
+
+col(Col) ->
+    transpose(row(Col)).
+
+
 -spec bmt(Arity :: pos_integer()) -> bm().
 % @doc Boole-Mobius transform
 %
@@ -329,8 +343,8 @@ bitsy([],           Result) -> Result.
 
 bmt(N) when N > 0 ->
     %% this might be backwards...
-    blocks([[bmt(N-1), bmt(N-1)],
-            [ztn(N-1), bmt(N-1)]]);
+    blocks([[bmt(N-1), ztn(N-1)],
+            [bmt(N-1), bmt(N-1)]]);
 bmt(0) ->
     from_list([[1]]).
 
