@@ -42,5 +42,11 @@ init([]) ->
                  5000,
                  supervisor,
                  [fd_clients]},
-    Children  = [Clients],
+    Cache     = {fd_cache,
+                 {fd_cache, start_link, []},
+                 permanent,
+                 5000,
+                 worker,
+                 [fd_cache]},
+    Children  = [Clients, Cache],
     {ok, {RestartStrategy, Children}}.
