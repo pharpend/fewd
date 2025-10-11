@@ -24,7 +24,7 @@
     <script>
         let ielt = document.getElementById('wfc-input');
         let oelt = document.getElementById('wfc-output');
-        let MAX_OELT_HEIGHT = 100;
+        let MAX_OELT_HEIGHT = 300;
 
         function auto_resize_output() {
             // if the user has manually resized their output, we do nothing
@@ -46,12 +46,33 @@
             }
         }
 
-        function on_server_return(x) {
-            console.log('on_server_return:', x);
+        async function on_server_return(response) {
+            console.log('on_server_return:', response);
+            if (response.ok) {
+                let jsbs = await response.json();
+                console.log('jsbs', jsbs);
+                // jsbs: {ok: true, result: string} | {ok: false, error: string}
+                if (jsbs.ok) {
+                    // this means got a result back from server
+                    // put it in
+                    oelt.value += jsbs.result;
+                    oelt.value += '\n';
+                }
+                else {
+                    // this is an error at the WFC level
+                    oelt.value += jsbs.error;
+                    oelt.value += '\n';
+                }
+            }
+            // this means we sent an invalid request
+            else {
+                oelt.value += 'HTTP ERROR, SEE BROWSER CONSOLE\n'
+            }
         }
 
         function on_some_bullshit(x) {
             console.log('on_some_bullshit:', x);
+            oelt.value += 'NETWORK ERROR, SEE BROWSER CONSOLE\n'
         }
 
         function fetch_wfcin(user_line) {
@@ -82,11 +103,11 @@
                 let nonempty_contents = contents.trim().length > 0;
                 if (nonempty_contents) {
                     // put in output
-                    // if it's nonempty add a newline
-                    if (oelt.value.length > 0) {
-                        oelt.value += '\n';
-                    }
-                    oelt.value += '> ' + contents;
+                    // // if it's nonempty add a newline
+                    // if (oelt.value.length > 0) {
+                    //     oelt.value += '\n';
+                    // }
+                    oelt.value += '> ' + contents + '\n';
                     oelt.hidden = false;
 
                     // query backend for result

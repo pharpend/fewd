@@ -220,7 +220,6 @@ terminate(_, _) ->
 do_listen(PortNum, State = #s{port_num = none}) ->
     SocketOptions =
         [inet6,
-         {packet,    line},
          {active,    once},
          {mode,      binary},
          {keepalive, true},

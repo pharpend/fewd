@@ -6,7 +6,7 @@
          version  = undefined :: undefined | http10 | http11 | http20,
          headers  = undefined :: undefined | [{Key :: binary(), Value :: binary()}],
          cookies  = undefined :: undefined | #{Key :: binary() := Value :: binary()},
-         enctype  = undefined :: undefined | none | urlencoded | multipart(),
+         enctype  = undefined :: undefined | none | urlencoded | json | multipart(),
          size     = undefined :: undefined | none | non_neg_integer(),
          body     = undefined :: undefined | none | body()}).
 
@@ -20,6 +20,6 @@
 
 -type method()    :: get | post | options.
 -type multipart() :: {multipart, Boundary :: binary()}.
--type body()      :: {partial, binary()} | {multipart, [body_part()]} | binary().
+-type body()      :: {partial, binary()} | {multipart, [body_part()]} | zj:value() | binary().
 -type body_part() :: {Field :: binary(), Data :: binary()}
                    | {Field :: binary(), Name :: binary(), Data :: binary()}.
