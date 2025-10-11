@@ -7,6 +7,8 @@
 ]).
 
 -export([
+    ttfun_to_tt/1,
+    ttfun_to_sf/1,
     arity/1,
     tt/1, sf/1,
     sf_to_tt/1, tt_to_sf/1,
@@ -18,6 +20,21 @@
 -type bit() :: 0 | 1.
 -opaque sf() :: {sf, wfc_bm:bm()}.
 -opaque tt() :: {tt, wfc_bm:bm()}.
+
+-spec ttfun_to_tt(fun()) -> tt().
+
+ttfun_to_tt(Fun) ->
+    {arity, Arity} = erlang:fun_info(Fun, arity),
+    Argses = bfls(Arity),
+    OutputCol = [erlang:apply(Fun, Args) || Args <- Argses],
+    {tt, wfc_bm:col(OutputCol)}.
+
+
+-spec ttfun_to_sf(fun()) -> sf().
+
+ttfun_to_sf(Fun) ->
+    tt_to_sf(ttfun_to_tt(Fun)).
+
 
 -spec arity(sf() | tt()) -> pos_integer().
 
