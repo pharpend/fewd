@@ -4,6 +4,7 @@ deps
 *.beam
 *.plt
 *.swp
+*.swo
 erl_crash.dump
 ebin/*.beam
 doc/*.html
