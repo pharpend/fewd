@@ -1,9 +1,6 @@
-# fewd = front end web dev
+# fewd: front-end web development
 
-this is me (PRH) trying to learn some front end web dev because pixels are
-important despite my wishes.
+Project moved to [git.qpq.swiss](https://git.qpq.swiss/pharpend/fewd) until it
+finds a more permanent home.
 
-# notes
-
-## goal queue
-
+GitHub has become a nightmare to use, so I'm going to stop using it.
